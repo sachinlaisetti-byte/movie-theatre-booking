@@ -1,0 +1,10 @@
+CREATE TABLE IF NOT EXISTS booked_seats (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  booking_id INTEGER NOT NULL,
+  show_id INTEGER NOT NULL,
+  seat_id INTEGER NOT NULL,
+  UNIQUE (show_id, seat_id),
+  FOREIGN KEY (booking_id) REFERENCES bookings(id) ON DELETE CASCADE,
+  FOREIGN KEY (show_id) REFERENCES shows(id) ON DELETE RESTRICT,
+  FOREIGN KEY (seat_id) REFERENCES seats(id) ON DELETE RESTRICT
+);

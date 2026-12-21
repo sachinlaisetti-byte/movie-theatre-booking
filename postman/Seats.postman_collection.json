@@ -1,0 +1,15 @@
+{
+  "info": { "name": "Seats", "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json" },
+  "item": [
+    {
+      "name": "Create Seat",
+      "event": [{ "listen": "test", "script": { "exec": ["pm.test('201', () => pm.response.to.have.status(201));", "pm.environment.set('seatId', pm.response.json().data.id);"], "type": "text/javascript" } }],
+      "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }, { "key": "Authorization", "value": "Bearer {{token}}" }], "body": { "mode": "raw", "raw": "{\"screen_id\":1,\"row_label\":\"C\",\"seat_number\":1,\"seat_type\":\"vip\"}" }, "url": "{{baseUrl}}/seats" }
+    },
+    {
+      "name": "List Seats",
+      "event": [{ "listen": "test", "script": { "exec": ["pm.test('200', () => pm.response.to.have.status(200));"], "type": "text/javascript" } }],
+      "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }], "url": "{{baseUrl}}/seats" }
+    }
+  ]
+}

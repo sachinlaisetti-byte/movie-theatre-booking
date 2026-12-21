@@ -1,0 +1,38 @@
+{
+  "name": "movie-theatre-booking",
+  "version": "1.0.0",
+  "description": "Movie Theatre Seat Booking API (Phase 1: SQLite, Phase 2: MongoDB)",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "nodemon src/server.js",
+    "seed": "node src/db/seed.js",
+    "demo:http": "node demos/http-server.js",
+    "demo:async": "node demos/async-styles.js",
+    "demo:streams": "node demos/buffers-streams.js"
+  },
+  "keywords": [
+    "cinema",
+    "booking",
+    "express5",
+    "sqlite",
+    "mongodb"
+  ],
+  "license": "ISC",
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "dotenv": "^16.4.7",
+    "express": "^5.1.0",
+    "express-rate-limit": "^7.5.0",
+    "helmet": "^8.0.0",
+    "joi": "^17.13.3",
+    "jsonwebtoken": "^9.0.2",
+    "mongodb": "^7.10.1",
+    "mongoose": "^9.13.6",
+    "sqlite": "^5.1.1",
+    "sqlite3": "^5.1.7"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.9"
+  }
+}

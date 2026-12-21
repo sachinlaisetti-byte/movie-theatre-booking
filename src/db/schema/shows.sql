@@ -1,0 +1,10 @@
+CREATE TABLE IF NOT EXISTS shows (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  movie_id INTEGER NOT NULL,
+  screen_id INTEGER NOT NULL,
+  start_time TEXT NOT NULL,
+  language TEXT NOT NULL,
+  price REAL NOT NULL CHECK (price > 0),
+  FOREIGN KEY (movie_id) REFERENCES movies(id) ON DELETE RESTRICT,
+  FOREIGN KEY (screen_id) REFERENCES screens(id) ON DELETE RESTRICT
+);

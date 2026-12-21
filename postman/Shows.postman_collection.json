@@ -1,0 +1,15 @@
+{
+  "info": { "name": "Shows", "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json" },
+  "item": [
+    {
+      "name": "Search Shows (title, sort, pagination)",
+      "event": [{ "listen": "test", "script": { "exec": ["pm.test('200', () => pm.response.to.have.status(200));"], "type": "text/javascript" } }],
+      "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }], "url": "{{baseUrl}}/shows?title=inter&sortBy=price&order=asc&page=1&limit=10" }
+    },
+    {
+      "name": "Get Show Seat Map",
+      "event": [{ "listen": "test", "script": { "exec": ["pm.test('200', () => pm.response.to.have.status(200));"], "type": "text/javascript" } }],
+      "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }], "url": "{{baseUrl}}/shows/{{showId}}/seat-map" }
+    }
+  ]
+}

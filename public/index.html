@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Marquee Cinema — Seat Booking</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700;800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <header class="marquee-header">
+    <div class="brand">
+      <span class="brand-badge">LIVE</span>
+      <h1>MARQUEE CINEMA</h1>
+    </div>
+    <nav id="mainNav" class="nav-links hidden" aria-label="Primary">
+      <button type="button" class="nav-btn active" data-view="showsView">Now Showing</button>
+      <button type="button" class="nav-btn" data-view="bookingsView">My Bookings</button>
+      <button type="button" id="navOccupancyBtn" class="nav-btn hidden" data-view="occupancyView">Occupancy</button>
+      <button type="button" class="nav-btn" data-view="testsView">Test Report</button>
+      <span id="userBadge" class="user-badge"></span>
+      <button type="button" id="logoutBtn" class="btn-outline">Logout</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- AUTH VIEW -->
+    <section id="authView" class="auth-panel">
+      <div class="auth-card">
+        <div class="auth-tabs">
+          <button type="button" id="tabLogin" class="auth-tab active">Sign In</button>
+          <button type="button" id="tabRegister" class="auth-tab">Create Account</button>
+        </div>
+        <p id="authError" class="error-banner hidden" role="alert"></p>
+
+        <form id="loginForm" class="auth-form">
+          <label>Email
+            <input type="email" id="loginEmail" required placeholder="customer@cinema.local" />
+          </label>
+          <label>Password
+            <input type="password" id="loginPassword" required placeholder="••••••••" />
+          </label>
+          <button type="submit" class="btn-primary">Enter Auditorium</button>
+        </form>
+
+        <form id="registerForm" class="auth-form hidden">
+          <label>Full Name
+            <input type="text" id="regName" required placeholder="Your name" />
+          </label>
+          <label>Email
+            <input type="email" id="regEmail" required placeholder="you@example.com" />
+          </label>
+          <label>Password (min 6 chars)
+            <input type="password" id="regPassword" required minlength="6" placeholder="••••••••" />
+          </label>
+          <button type="submit" class="btn-primary">Register as Customer</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- NOW SHOWING VIEW -->
+    <section id="showsView" class="hidden">
+      <div class="controls-bar">
+        <input type="search" id="searchTitle" placeholder="Search movie title..." aria-label="Search movie title" />
+        <select id="filterLanguage" aria-label="Filter by language">
+          <option value="">All Languages</option>
+          <option value="English">English</option>
+          <option value="Hindi">Hindi</option>
+          <option value="Telugu">Telugu</option>
+        </select>
+        <select id="filterFormat" aria-label="Filter by screen format">
+          <option value="">All Formats</option>
+          <option value="2D">2D</option>
+          <option value="3D">3D</option>
+          <option value="IMAX">IMAX</option>
+          <option value="4DX">4DX</option>
+        </select>
+        <select id="sortShows" aria-label="Sort shows">
+          <option value="time:asc">Time (Earliest)</option>
+          <option value="time:desc">Time (Latest)</option>
+          <option value="price:asc">Price (Low to High)</option>
+          <option value="price:desc">Price (High to Low)</option>
+        </select>
+      </div>
+
+      <div id="dateStrip" class="date-strip" role="tablist" aria-label="Next 7 days"></div>
+      <div id="showsGrid" class="shows-grid"></div>
+      <div id="showsPagination" class="pagination"></div>
+    </section>
+
+    <!-- SEAT MAP VIEW -->
+    <section id="seatMapView" class="hidden">
+      <div class="seat-header">
+        <button type="button" id="backToShowsBtn" class="btn-outline">← Back to Shows</button>
+        <div>
+          <h2 id="seatShowTitle"></h2>
+          <p id="seatShowMeta" class="muted"></p>
+        </div>
+      </div>
+
+      <p id="seatError" class="error-banner hidden" role="alert"></p>
+
+      <div class="auditorium">
+        <div class="curved-screen">SCREEN</div>
+        <div class="screen-glow-beam"></div>
+        <div id="seatGrid" class="seat-grid" role="group" aria-label="Auditorium Seats"></div>
+      </div>
+
+      <div class="seat-legend">
+        <span><i class="dot free"></i> Free</span>
+        <span><i class="dot selected"></i> Selected</span>
+        <span><i class="dot booked"></i> Booked</span>
+        <span><i class="dot vip"></i> VIP / Premium</span>
+      </div>
+
+      <div class="booking-bar">
+        <div>
+          <strong id="selectedCount">0</strong> / 10 seats selected
+          <span id="selectedLabels" class="muted"></span>
+        </div>
+        <div class="booking-bar-right">
+          <span class="total-price">Total: INR <strong id="totalPrice">0</strong></span>
+          <button type="button" id="confirmBookingBtn" class="btn-primary" disabled>Confirm Booking</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- MY BOOKINGS VIEW -->
+    <section id="bookingsView" class="hidden">
+      <h2>My Bookings</h2>
+      <div id="cancelConfirmBox" class="confirm-box hidden" role="dialog" aria-label="Confirm cancellation">
+        <p id="cancelConfirmText"></p>
+        <div class="confirm-actions">
+          <button type="button" id="confirmCancelYes" class="btn-danger">Yes, Cancel Booking</button>
+          <button type="button" id="confirmCancelNo" class="btn-outline">Keep Booking</button>
+        </div>
+      </div>
+      <div id="bookingsList" class="bookings-list"></div>
+    </section>
+
+    <!-- MANAGER OCCUPANCY VIEW -->
+    <section id="occupancyView" class="hidden">
+      <div class="occupancy-header">
+        <h2>Show Occupancy Report</h2>
+        <input type="date" id="occupancyDate" aria-label="Select report date" />
+      </div>
+      <div id="occupancyList" class="occupancy-list"></div>
+    </section>
+
+    <!-- TEST & EXECUTION REPORT VIEW -->
+    <section id="testsView" class="hidden">
+      <div class="occupancy-header">
+        <h2>API &amp; Double-Booking Test Report</h2>
+        <button type="button" id="runLiveChecksBtn" class="btn-primary">Run Live API Checks</button>
+      </div>
+      <p id="testSummaryBanner" class="muted">Click "Run Live API Checks" to verify all endpoints live against the running server.</p>
+      <div id="testResultsList" class="bookings-list"></div>
+    </section>
+  </main>
+
+  <!-- SLIDE-OUT TICKET STUB -->
+  <aside id="ticketStub" class="ticket-stub hidden" aria-live="polite">
+    <button type="button" id="closeStubBtn" class="stub-close" aria-label="Close ticket stub">×</button>
+    <div class="stub-kicker">ADMIT ONE · CONFIRMED</div>
+    <h3 id="stubMovie"></h3>
+    <p id="stubMeta" class="stub-meta"></p>
+    <div class="stub-seats">Seats: <strong id="stubSeats"></strong></div>
+    <div class="stub-total">Paid: INR <strong id="stubTotal"></strong></div>
+    <button type="button" id="stubDownloadBtn" class="btn-primary">Download Ticket (.txt)</button>
+  </aside>
+
+  <script src="/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+{
+  "movies": [
+    { "title": "Interstellar", "duration_min": 169, "genre": "Sci-Fi" },
+    { "title": "Inception", "duration_min": 148, "genre": "Action" }
+  ],
+  "screens": [
+    { "name": "Screen 1", "format": "IMAX" },
+    { "name": "Screen 2", "format": "2D" }
+  ],
+  "shows": [
+    { "movie": "Interstellar", "screen": "Screen 1", "start_time": "2026-12-25T18:30", "language": "English", "price": 350 },
+    { "movie": "Inception", "screen": "Screen 2", "start_time": "2026-12-25T21:00", "language": "Hindi", "price": 220 }
+  ]
+}
