@@ -12,3 +12,5 @@
 - Unique compound index `(screen, row_label, seat_number)` so the same seat cannot be added twice on one screen.
 - Admin-only write access (`POST`, `PUT`, `DELETE`), while all authenticated users can read seats.
 - `409 Conflict` if deleting a seat that already has bookings.
+
+<!-- Contributor: Sai Navadeep -->
