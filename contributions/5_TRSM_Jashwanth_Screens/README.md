@@ -11,3 +11,5 @@
 - Screen CRUD (`name` unique, `format` enum: `2D | 3D | IMAX | 4DX`).
 - Admin-only write access (`authorizeRoles('admin')`).
 - Dependency check: returns `409 Conflict` if deleting a screen that has seats or shows.
+
+<!-- Contributor: trsmjashwanth-hub -->
