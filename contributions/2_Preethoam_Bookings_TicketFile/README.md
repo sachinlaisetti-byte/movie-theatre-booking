@@ -13,3 +13,5 @@
 - Customer ownership check (`403` if accessing/cancelling someone else's booking).
 - Async ticket file generation (`tickets/ticket-<id>.txt`) using `fs.promises` and authenticated download (`GET /api/bookings/:id/ticket`).
 - `DELETE /api/bookings/:id` marks status `cancelled`, releases `BookedSeat` records, and updates the ticket file.
+
+<!-- Contributor: preethoam12345 -->
