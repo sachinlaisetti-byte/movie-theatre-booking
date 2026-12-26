@@ -1,6 +1,6 @@
 const express = require('express');
 const Joi = require('joi');
-const ctrl = require('../controllers/reports.controller');
+const ctrl = require('../controllers/shobhana_reports.controller');
 const validate = require('../middleware/validate');
 const { authenticate } = require('../middleware/auth');
 const { authorizeRoles } = require('../middleware/role');

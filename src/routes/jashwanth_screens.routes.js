@@ -1,9 +1,9 @@
 const express = require('express');
-const ctrl = require('../controllers/screens.controller');
+const ctrl = require('../controllers/jashwanth_screens.controller');
 const validate = require('../middleware/validate');
 const { authenticate } = require('../middleware/auth');
 const { authorizeRoles } = require('../middleware/role');
-const { idParam, createScreenBody, updateScreenBody } = require('../validators/screens.validator');
+const { idParam, createScreenBody, updateScreenBody } = require('../validators/jashwanth_screens.validator');
 
 const router = express.Router();
 router.use(authenticate);

@@ -1,9 +1,9 @@
 const express = require('express');
-const ctrl = require('../controllers/movies.controller');
+const ctrl = require('../controllers/karthik_movies.controller');
 const validate = require('../middleware/validate');
 const { authenticate } = require('../middleware/auth');
 const { authorizeRoles } = require('../middleware/role');
-const { idParam, createMovieBody, updateMovieBody } = require('../validators/movies.validator');
+const { idParam, createMovieBody, updateMovieBody } = require('../validators/karthik_movies.validator');
 
 const router = express.Router();
 router.use(authenticate);

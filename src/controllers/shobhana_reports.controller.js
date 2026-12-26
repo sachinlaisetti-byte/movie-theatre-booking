@@ -1,4 +1,4 @@
-const { streamOccupancyCsv } = require('../services/occupancyStream.service');
+const { streamOccupancyCsv } = require('../services/shobhana_occupancyStream.service');
 
 async function getOccupancyReport(req, res, next) {
   const { date } = req.validatedQuery;

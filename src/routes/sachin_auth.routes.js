@@ -1,9 +1,9 @@
 const express = require('express');
 const rateLimit = require('express-rate-limit');
-const ctrl = require('../controllers/auth.controller');
+const ctrl = require('../controllers/sachin_auth.controller');
 const validate = require('../middleware/validate');
 const { authenticate } = require('../middleware/auth');
-const { registerBody, loginBody } = require('../validators/auth.validator');
+const { registerBody, loginBody } = require('../validators/sachin_auth.validator');
 
 const router = express.Router();
 

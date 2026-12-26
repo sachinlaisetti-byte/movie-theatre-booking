@@ -1,9 +1,9 @@
 const express = require('express');
-const ctrl = require('../controllers/seats.controller');
+const ctrl = require('../controllers/navadeep_seats.controller');
 const validate = require('../middleware/validate');
 const { authenticate } = require('../middleware/auth');
 const { authorizeRoles } = require('../middleware/role');
-const { idParam, createSeatBody, updateSeatBody } = require('../validators/seats.validator');
+const { idParam, createSeatBody, updateSeatBody } = require('../validators/navadeep_seats.validator');
 
 const router = express.Router();
 router.use(authenticate);

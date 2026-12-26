@@ -1,9 +1,9 @@
-const Show = require('../models/Show');
-const Movie = require('../models/Movie');
-const Screen = require('../models/Screen');
-const Seat = require('../models/Seat');
-const BookedSeat = require('../models/BookedSeat');
-const Booking = require('../models/Booking');
+const Show = require('../models/sachin_Show');
+const Movie = require('../models/karthik_Movie');
+const Screen = require('../models/jashwanth_Screen');
+const Seat = require('../models/navadeep_Seat');
+const BookedSeat = require('../models/shobhana_BookedSeat');
+const Booking = require('../models/preethoam_Booking');
 const ApiError = require('../utils/ApiError');
 const { sendSuccess, sendNoContent } = require('../utils/response');
 

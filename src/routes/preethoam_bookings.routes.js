@@ -1,8 +1,8 @@
 const express = require('express');
-const ctrl = require('../controllers/bookings.controller');
+const ctrl = require('../controllers/preethoam_bookings.controller');
 const validate = require('../middleware/validate');
 const { authenticate } = require('../middleware/auth');
-const { idParam, createBookingBody, updateBookingBody } = require('../validators/bookings.validator');
+const { idParam, createBookingBody, updateBookingBody } = require('../validators/preethoam_bookings.validator');
 
 const router = express.Router();
 router.use(authenticate);

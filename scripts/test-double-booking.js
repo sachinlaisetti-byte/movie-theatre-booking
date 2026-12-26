@@ -1,6 +1,6 @@
 // Sends 10 concurrent booking requests for the same seat; 1 must get 201 and 9 must get 409
 const { connectMongo, closeMongo } = require('../src/config/mongo');
-const BookedSeat = require('../src/models/BookedSeat');
+const BookedSeat = require('../src/models/shobhana_BookedSeat');
 const app = require('../src/app');
 
 async function run() {

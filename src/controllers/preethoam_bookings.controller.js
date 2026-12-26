@@ -1,8 +1,8 @@
-const Booking = require('../models/Booking');
-const BookedSeat = require('../models/BookedSeat');
-const Show = require('../models/Show');
-const Seat = require('../models/Seat');
-const { writeTicketFile, ensureTicketFile } = require('../services/ticketFile.service');
+const Booking = require('../models/preethoam_Booking');
+const BookedSeat = require('../models/shobhana_BookedSeat');
+const Show = require('../models/sachin_Show');
+const Seat = require('../models/navadeep_Seat');
+const { writeTicketFile, ensureTicketFile } = require('../services/preethoam_ticketFile.service');
 const ApiError = require('../utils/ApiError');
 const { sendSuccess, sendNoContent } = require('../utils/response');
 

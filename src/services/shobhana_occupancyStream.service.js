@@ -3,9 +3,9 @@ const fs = require('fs/promises');
 const path = require('path');
 const { Transform } = require('stream');
 const { pipeline } = require('node:stream/promises');
-const Show = require('../models/Show');
-const Seat = require('../models/Seat');
-const BookedSeat = require('../models/BookedSeat');
+const Show = require('../models/sachin_Show');
+const Seat = require('../models/navadeep_Seat');
+const BookedSeat = require('../models/shobhana_BookedSeat');
 
 const logsDir = path.join(__dirname, '..', '..', 'logs');
 const rejectsLogPath = path.join(logsDir, 'report-rejects.log');

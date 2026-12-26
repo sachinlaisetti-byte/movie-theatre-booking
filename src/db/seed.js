@@ -3,12 +3,12 @@ const bcrypt = require('bcryptjs');
 const env = require('../config/env');
 const { connectMongo, closeMongo } = require('../config/mongo');
 const User = require('../models/User');
-const Movie = require('../models/Movie');
-const Screen = require('../models/Screen');
-const Seat = require('../models/Seat');
-const Show = require('../models/Show');
-const Booking = require('../models/Booking');
-const BookedSeat = require('../models/BookedSeat');
+const Movie = require('../models/karthik_Movie');
+const Screen = require('../models/jashwanth_Screen');
+const Seat = require('../models/navadeep_Seat');
+const Show = require('../models/sachin_Show');
+const Booking = require('../models/preethoam_Booking');
+const BookedSeat = require('../models/shobhana_BookedSeat');
 
 function formatIstDate(offsetDays) {
   const d = new Date(Date.now() + offsetDays * 86400000);

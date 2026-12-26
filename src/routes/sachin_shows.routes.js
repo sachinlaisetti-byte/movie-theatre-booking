@@ -1,9 +1,9 @@
 const express = require('express');
-const ctrl = require('../controllers/shows.controller');
+const ctrl = require('../controllers/sachin_shows.controller');
 const validate = require('../middleware/validate');
 const { authenticate } = require('../middleware/auth');
 const { authorizeRoles } = require('../middleware/role');
-const { idParam, createShowBody, updateShowBody, listShowsQuery } = require('../validators/shows.validator');
+const { idParam, createShowBody, updateShowBody, listShowsQuery } = require('../validators/sachin_shows.validator');
 
 const router = express.Router();
 router.use(authenticate);

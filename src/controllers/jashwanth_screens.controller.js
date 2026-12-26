@@ -1,6 +1,6 @@
-const Screen = require('../models/Screen');
-const Seat = require('../models/Seat');
-const Show = require('../models/Show');
+const Screen = require('../models/jashwanth_Screen');
+const Seat = require('../models/navadeep_Seat');
+const Show = require('../models/sachin_Show');
 const ApiError = require('../utils/ApiError');
 const { sendSuccess, sendNoContent } = require('../utils/response');
 

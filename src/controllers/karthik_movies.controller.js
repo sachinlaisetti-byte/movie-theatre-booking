@@ -1,5 +1,5 @@
-const Movie = require('../models/Movie');
-const Show = require('../models/Show');
+const Movie = require('../models/karthik_Movie');
+const Show = require('../models/sachin_Show');
 const ApiError = require('../utils/ApiError');
 const { sendSuccess, sendNoContent } = require('../utils/response');
 

@@ -1,8 +1,8 @@
 // Async ticket file generator using fs.promises (Mongoose Phase 2)
 const fs = require('fs/promises');
 const path = require('path');
-const Booking = require('../models/Booking');
-const BookedSeat = require('../models/BookedSeat');
+const Booking = require('../models/preethoam_Booking');
+const BookedSeat = require('../models/shobhana_BookedSeat');
 
 const ticketsDir = path.join(__dirname, '..', '..', 'tickets');
 

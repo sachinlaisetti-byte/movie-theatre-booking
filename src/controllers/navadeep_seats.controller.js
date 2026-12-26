@@ -1,6 +1,6 @@
-const Seat = require('../models/Seat');
-const Screen = require('../models/Screen');
-const BookedSeat = require('../models/BookedSeat');
+const Seat = require('../models/navadeep_Seat');
+const Screen = require('../models/jashwanth_Screen');
+const BookedSeat = require('../models/shobhana_BookedSeat');
 const ApiError = require('../utils/ApiError');
 const { sendSuccess, sendNoContent } = require('../utils/response');
 

@@ -1,7 +1,7 @@
 // Server entry point (Phase 2: MongoDB + Mongoose)
 const env = require('./config/env');
 const { connectMongo } = require('./config/mongo');
-const BookedSeat = require('./models/BookedSeat');
+const BookedSeat = require('./models/shobhana_BookedSeat');
 const app = require('./app');
 
 async function start() {
